@@ -3,13 +3,13 @@
 Android podcast app. Pick a folder, set a filename pattern like `{podcast} - {episode}`, and Open Podcast Player downloads/organizes episodes there.
 
 **Current version:** 1.66  
-**Download:** [Open Podcast Player 1.66 APK](https://github.com/clintmaples/OpenPod/releases/download/1.66/OpenPodcastPlayer-1.66.apk)
+**Download:** [Open Podcast Player 1.66 APK](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.66/OpenPodcastPlayer-1.66.apk)
 
 **Previous**
 
-- [1.65](https://github.com/clintmaples/OpenPod/releases/download/1.65/OpenPod-1.65.apk)
-- [1.64](https://github.com/clintmaples/OpenPod/releases/download/1.64/OpenPod-1.64.apk)
-- [1.63](https://github.com/clintmaples/OpenPod/releases/download/1.63/OpenPod-1.63.apk)
+- [1.65](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.65/OpenPod-1.65.apk)
+- [1.64](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.64/OpenPod-1.64.apk)
+- [1.63](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.63/OpenPod-1.63.apk)
 
 <!-- Maintainer: when shipping a new version, keep Current plus the previous three APK links only. -->
 
