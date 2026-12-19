@@ -14,6 +14,7 @@ object SettingsRoutes {
     const val APPEARANCE = "settings/appearance"
     const val DATA = "settings/data"
     const val ABOUT = "settings/about"
+    const val ABOUT_ISLF = "settings/about-islf"
 
     fun isSettings(route: String?): Boolean {
         val value = route.orEmpty()
@@ -31,6 +32,17 @@ object SettingsCopy {
     const val APPEARANCE_TITLE = "Appearance"
     const val DATA_TITLE = "Data"
     const val ABOUT_TITLE = "About"
+    const val ABOUT_ISLF_TITLE = "About the ISLF"
+    const val ABOUT_ISLF_SUMMARY = "Information Security Leadership Foundation"
+    const val ISLF_ORG_NAME = "Information Security Leadership Foundation (ISLF)"
+    const val ISLF_HOME_LABEL = "islf.foundation"
+    const val ISLF_HOME_URL = "https://islf.foundation"
+    const val ISLF_DONATE_LABEL = "donation page"
+    const val ISLF_DONATE_URL = "https://islf.foundation/donate/"
+    const val ABOUT_ISLF_PARAGRAPH_1 =
+        "Published by the Information Security Leadership Foundation (ISLF), a 501(c)(3) tax-exempt nonprofit. Learn more at islf.foundation."
+    const val ABOUT_ISLF_PARAGRAPH_2 =
+        "This app is completely free with no paid features. If you'd like to support our mission, you can make a voluntary, tax-deductible charitable donation on our donation page."
 
     const val SKIP_BACK = "Skip back"
     const val SKIP_FORWARD = "Skip forward"

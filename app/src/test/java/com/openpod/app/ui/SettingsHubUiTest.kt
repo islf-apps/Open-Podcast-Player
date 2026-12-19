@@ -63,6 +63,8 @@ class SettingsHubUiTest {
         rule.onNodeWithText("Data").assertIsDisplayed()
         rule.onNodeWithText("About").assertIsDisplayed()
         rule.onNodeWithText("Open Podcast Player 1.59").assertIsDisplayed()
+        rule.onNodeWithText("About the ISLF").assertIsDisplayed()
+        rule.onNodeWithText("Information Security Leadership Foundation").assertIsDisplayed()
         capture("settings-hub.png")
     }
 
@@ -220,6 +222,34 @@ class SettingsHubUiTest {
         rule.onNodeWithText("1.59").assertIsDisplayed()
         rule.onNodeWithText("Build 60").assertIsDisplayed()
         capture("settings-about.png")
+    }
+
+    @Test
+    fun aboutIslfSubScreenRendersCopyAndLinks() {
+        rule.setContent {
+            OpenPodTheme {
+                AboutIslfSettingsScreen(onBack = {})
+            }
+        }
+        rule.waitForIdle()
+        rule.onNodeWithTag(SettingsTags.ABOUT_ISLF).assertIsDisplayed()
+        rule.onNodeWithText("About the ISLF").assertIsDisplayed()
+        rule.onNodeWithText(SettingsCopy.ABOUT_ISLF_PARAGRAPH_1).assertIsDisplayed()
+        rule.onNodeWithText(SettingsCopy.ABOUT_ISLF_PARAGRAPH_2).assertIsDisplayed()
+        rule.onAllNodesWithText("Link targets").assertCountEquals(0)
+        capture("settings-about-islf.png")
+    }
+
+    @Test
+    fun aboutIslfSubScreenRendersInLightTheme() {
+        rule.setContent {
+            OpenPodTheme(themeMode = SettingsEntity.THEME_LIGHT, accentId = SettingsEntity.ACCENT_TEAL) {
+                AboutIslfSettingsScreen(onBack = {})
+            }
+        }
+        rule.waitForIdle()
+        rule.onNodeWithText(SettingsCopy.ABOUT_ISLF_PARAGRAPH_1).assertIsDisplayed()
+        rule.onNodeWithText(SettingsCopy.ABOUT_ISLF_PARAGRAPH_2).assertIsDisplayed()
     }
 
     private fun capture(filename: String) {

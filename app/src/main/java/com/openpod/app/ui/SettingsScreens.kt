@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -72,11 +73,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationManagerCompat
@@ -98,6 +107,7 @@ object SettingsTags {
     const val APPEARANCE = "settings-appearance"
     const val DATA = "settings-data"
     const val ABOUT = "settings-about"
+    const val ABOUT_ISLF = "settings-about-islf"
     fun category(route: String) = "settings-category-$route"
 }
 
@@ -309,6 +319,11 @@ fun AboutSettingsRoute(onBack: () -> Unit) {
 }
 
 @Composable
+fun AboutIslfSettingsRoute(onBack: () -> Unit) {
+    AboutIslfSettingsScreen(onBack = onBack)
+}
+
+@Composable
 fun SettingsHubScreen(
     playbackSummary: String,
     downloadsSummary: String,
@@ -365,8 +380,16 @@ fun SettingsHubScreen(
                 title = SettingsCopy.ABOUT_TITLE,
                 summary = aboutSummary,
                 testTag = SettingsTags.category(SettingsRoutes.ABOUT),
-                showDivider = false,
+                showDivider = true,
                 onClick = { onOpen(SettingsRoutes.ABOUT) }
+            )
+            CategoryRow(
+                icon = Icons.Outlined.Groups,
+                title = SettingsCopy.ABOUT_ISLF_TITLE,
+                summary = SettingsCopy.ABOUT_ISLF_SUMMARY,
+                testTag = SettingsTags.category(SettingsRoutes.ABOUT_ISLF),
+                showDivider = false,
+                onClick = { onOpen(SettingsRoutes.ABOUT_ISLF) }
             )
         }
     }
@@ -650,6 +673,63 @@ fun AboutSettingsScreen(versionName: String, versionCode: Int, onBack: () -> Uni
                 subtitle = "Build $versionCode",
                 chevron = false
             )
+        }
+    }
+}
+
+@Composable
+fun AboutIslfSettingsScreen(onBack: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val bodyColor = MaterialTheme.colorScheme.onSurface
+    val linkStyle = SpanStyle(
+        color = MaterialTheme.colorScheme.primary,
+        textDecoration = TextDecoration.Underline
+    )
+    SettingsScaffold(
+        title = SettingsCopy.ABOUT_ISLF_TITLE,
+        onBack = onBack,
+        testTag = SettingsTags.ABOUT_ISLF
+    ) {
+        settingsCard {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+                Text(
+                    text = buildAnnotatedString {
+                        append("Published by the ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = bodyColor)) {
+                            append(SettingsCopy.ISLF_ORG_NAME)
+                        }
+                        append(", a 501(c)(3) tax-exempt nonprofit. Learn more at ")
+                        withLink(
+                            LinkAnnotation.Url(
+                                SettingsCopy.ISLF_HOME_URL,
+                                styles = TextLinkStyles(style = linkStyle)
+                            ) { uriHandler.openUri(SettingsCopy.ISLF_HOME_URL) }
+                        ) {
+                            append(SettingsCopy.ISLF_HOME_LABEL)
+                        }
+                        append(".")
+                    },
+                    color = bodyColor,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = buildAnnotatedString {
+                        append("This app is completely free with no paid features. If you'd like to support our mission, you can make a voluntary, tax-deductible charitable donation on our ")
+                        withLink(
+                            LinkAnnotation.Url(
+                                SettingsCopy.ISLF_DONATE_URL,
+                                styles = TextLinkStyles(style = linkStyle)
+                            ) { uriHandler.openUri(SettingsCopy.ISLF_DONATE_URL) }
+                        ) {
+                            append(SettingsCopy.ISLF_DONATE_LABEL)
+                        }
+                        append(".")
+                    },
+                    color = bodyColor,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
         }
     }
 }
