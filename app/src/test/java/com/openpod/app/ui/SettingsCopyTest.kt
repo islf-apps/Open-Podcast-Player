@@ -93,7 +93,20 @@ class SettingsCopyTest {
     fun settingsRouteDetection() {
         assertTrue(SettingsRoutes.isSettings("settings"))
         assertTrue(SettingsRoutes.isSettings("settings/playback"))
+        assertTrue(SettingsRoutes.isSettings(SettingsRoutes.ABOUT_ISLF))
         assertFalse(SettingsRoutes.isSettings("library"))
         assertFalse(SettingsRoutes.isSettings(null))
+        assertEquals("About the ISLF", SettingsCopy.ABOUT_ISLF_TITLE)
+        assertEquals("Information Security Leadership Foundation", SettingsCopy.ABOUT_ISLF_SUMMARY)
+        assertEquals("https://islf.foundation", SettingsCopy.ISLF_HOME_URL)
+        assertEquals("https://islf.foundation/donate/", SettingsCopy.ISLF_DONATE_URL)
+        assertEquals(
+            "Published by the Information Security Leadership Foundation (ISLF), a 501(c)(3) tax-exempt nonprofit. Learn more at islf.foundation.",
+            SettingsCopy.ABOUT_ISLF_PARAGRAPH_1
+        )
+        assertEquals(
+            "This app is completely free with no paid features. If you'd like to support our mission, you can make a voluntary, tax-deductible charitable donation on our donation page.",
+            SettingsCopy.ABOUT_ISLF_PARAGRAPH_2
+        )
     }
 }

@@ -313,6 +313,7 @@ fun OpenPodRoot(vm: AppViewModel) {
                 composable(SettingsRoutes.APPEARANCE) { AppearanceSettingsRoute(vm) { nav.popBackStack() } }
                 composable(SettingsRoutes.DATA) { DataSettingsRoute(vm) { nav.popBackStack() } }
                 composable(SettingsRoutes.ABOUT) { AboutSettingsRoute { nav.popBackStack() } }
+                composable(SettingsRoutes.ABOUT_ISLF) { AboutIslfSettingsRoute { nav.popBackStack() } }
             }
             if (MiniPlayerVisibility.shouldShow(back, player.episodeId)) {
                 MiniPlayer(

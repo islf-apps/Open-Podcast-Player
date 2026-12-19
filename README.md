@@ -2,14 +2,14 @@
 
 Android podcast app. Pick a folder, set a filename pattern like `{podcast} - {episode}`, and Open Podcast Player downloads/organizes episodes there.
 
-**Current version:** 1.66  
-**Download:** [Open Podcast Player 1.66 APK](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.66/OpenPodcastPlayer-1.66.apk)
+**Current version:** 1.67  
+**Download:** [Open Podcast Player 1.67 APK](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.67/OpenPodcastPlayer-1.67.apk)
 
 **Previous**
 
+- [1.66](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.66/OpenPodcastPlayer-1.66.apk)
 - [1.65](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.65/OpenPod-1.65.apk)
 - [1.64](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.64/OpenPod-1.64.apk)
-- [1.63](https://github.com/islf-apps/Open-Podcast-Player/releases/download/1.63/OpenPod-1.63.apk)
 
 <!-- Maintainer: when shipping a new version, keep Current plus the previous three APK links only. -->
 
@@ -76,6 +76,9 @@ Built for Clint Maples.
 
 One field on Discover: type a show name and press **Search** on the keyboard, or paste an RSS / podcast URL and press Search to add it. The **x** at the end of the field clears the text. With the field empty, Discover shows **Top Podcasts** for the US. A filter under the heading opens All and the genre charts. Add uses the same iTunes lookup as search.
 
+
+## 1.67
+Settings now includes **About the ISLF** immediately after About. That screen explains that Open Podcast Player is published by the Information Security Leadership Foundation, a 501(c)(3) tax-exempt nonprofit, with links to [islf.foundation](https://islf.foundation) and the [donation page](https://islf.foundation/donate/).
 
 ## 1.66
 The user-facing name is now Open Podcast Player. The launcher label, Settings about title and version summary, the empty Up Next message, the download notification, the subscription export filename, and the OPML document title all use the new name. The application id stays `com.openpod.app`, so this installs as an update over 1.65.
